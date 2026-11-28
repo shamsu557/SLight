@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key Combos Lab | S.LIGHT COLLEGE OF EDUCATION ZOGARWA KANO</title>
+<style>
+:root{--bg:#e8edf4;--panel:#f7f9fc;--ink:#121c2b;--muted:#53627a;--cap:#fff;--edge:#aebbd0;--hit:#0f9d7a;--hitbg:#d5f5ea;--win:#0a74c9;--ctrl:#6d46cf;--alt:#c97700;--shift:#c72f68;--onmod:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141e;--panel:#161f2d;--ink:#e7eef9;--muted:#97a6bd;--cap:#222e41;--edge:#0a0f17;--hit:#3ddcae;--hitbg:#14392f;--win:#5db4ff;--ctrl:#a58bff;--alt:#ffb94a;--shift:#ff7aa6;--onmod:#0e141e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141e;--panel:#161f2d;--ink:#e7eef9;--muted:#97a6bd;--cap:#222e41;--edge:#0a0f17;--hit:#3ddcae;--hitbg:#14392f;--win:#5db4ff;--ctrl:#a58bff;--alt:#ffb94a;--shift:#ff7aa6;--onmod:#0e141e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.tabs,.mods{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-weight:600}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mod{padding:8px 16px;border-radius:10px;border:1px solid var(--edge);border-bottom:4px solid var(--mc);background:var(--cap);font-weight:700}
+.mod.on,.k.on{background:var(--mc);color:var(--onmod);border-color:var(--mc)}
+.m-Win{--mc:var(--win)}.m-Ctrl{--mc:var(--ctrl)}.m-Alt{--mc:var(--alt)}.m-Shift{--mc:var(--shift)}
+.lab{font-size:14px;color:var(--muted)}
+.combo{font-size:clamp(22px,4vw,30px);font-weight:800;min-height:1.4em;margin:6px 0 12px}
+.board{overflow-x:auto;padding:14px;background:var(--panel);border-radius:16px;border:1px solid var(--edge)}
+.rows{min-width:640px}
+.row{display:flex;gap:5px;margin-bottom:5px}
+.k{min-width:0;height:46px;padding:0 4px;border-radius:7px;border:1px solid var(--edge);border-bottom-width:4px;background:var(--cap);font-weight:600;font-size:13px;transition:transform .08s}
+.k:active{transform:translateY(2px);border-bottom-width:2px}
+.k.sm{height:34px;font-size:12px}
+.k.mk{border-bottom-color:var(--mc)}
+.k.hit{background:var(--hitbg);border-color:var(--hit);box-shadow:inset 0 0 0 2px var(--hit)}
+.k.sel{outline:3px solid var(--ink);outline-offset:1px}
+.panel{margin-top:16px;padding:16px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;min-height:120px}
+.panel h2{font-size:18px;margin:0 0 4px}
+.big{font-size:20px;font-weight:700;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 10px;border-radius:10px;border:1px solid var(--edge);background:var(--cap);font-size:14px}
+.chip b{min-width:2.2em;text-align:center;padding:2px 6px;border-radius:6px;background:var(--hitbg);border:1px solid var(--hit)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.go{padding:9px 18px;border-radius:10px;border:0;background:var(--hit);color:var(--onmod);font-weight:700}
+.ghost{padding:9px 14px;border-radius:10px;border:1px solid var(--edge);background:var(--cap)}
+.ok{color:var(--hit);font-weight:700}.bad{color:var(--shift);font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:12px;max-width:70ch}
+:root{--f0:#d6457f;--f1:#e8821a;--f2:#c9a800;--f3:#2fa25a;--f4:#8a94a6;--f5:#0f9bd1;--f6:#5b6cf0;--f7:#a24fd6;--f8:#d65a3a}
+.k.fc{border-bottom-color:var(--fc);background:color-mix(in srgb,var(--fc) 24%,var(--cap))}
+.k.bump::after{content:'';display:block;width:14px;height:3px;margin:3px auto 0;border-radius:2px;background:var(--ink)}
+.k.tgt{outline:3px solid var(--ink);outline-offset:1px;background:var(--hitbg);border-color:var(--hit)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#typeUI{display:none}.tm #typeUI{display:block}
+.tm #mods,.tm #combo,.tm #panel,.tm .tools,.tm .note{display:none}
+#arena{position:relative;height:280px;overflow:hidden;margin-top:12px;border:1px solid var(--edge);border-radius:14px;background:var(--bg)}
+.fall{position:absolute;top:0;width:40px;height:40px;margin-left:-20px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;font-size:20px;background:var(--cap);border:1px solid var(--edge);border-bottom:4px solid var(--fc)}
+#typeUI .panel{margin-top:16px}#typeUI ul{margin:8px 0 0;padding-left:20px}
+.school{font-weight:800;letter-spacing:.08em;font-size:13px;color:var(--win);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dl{position:fixed;inset:0;background:rgba(10,15,25,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dl[hidden]{display:none}
+.dlbox{background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:16px;padding:22px;max-width:420px}
+.dlbox h2{margin:0 0 8px;font-size:20px}.dlbox .r2{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<div class='top'><p class='school'>S.LIGHT COLLEGE OF EDUCATION ZOGARWA KANO</p><button class='ghost' id='dlBtn'>Download for offline use</button></div>
+<h1>Hold a key. See what it unlocks.</h1>
+<p class="sub">Tap Win, Ctrl, Alt or Shift (or hold it on your own keyboard). Every key that finishes a shortcut lights up. Tap a lit key to see what it does. The Typing tab teaches where your fingers go, with a game.</p>
+<div class="bar">
+  <div class="tabs" role="group" aria-label="Program" id="tabs"></div>
+  <div class="mods" role="group" aria-label="Modifier keys" id="mods"></div>
+</div>
+<div class="combo" id="combo" aria-live="polite"></div>
+<div class="board"><div class="rows" id="kb"></div></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+<div id='typeUI'>
+<div class='panel'><h2>Where your hands go</h2>
+<p>Rest your fingers on the home row: <b>A S D F</b> on the left and <b>J K L ;</b> on the right, with both thumbs on the space bar. Feel the small bump on <b>F</b> and <b>J</b>. It lets your index fingers find home without looking.</p>
+<p>Each finger owns the keys in its colour. Reach for a key, tap it, and bring the finger back home. Numbers work the same way: left pinky 1, ring 2, middle 3, index 4 and 5; right index 6 and 7, middle 8, ring 9, pinky 0.</p>
+<div class='chips' id='legend'></div>
+<ul><li>Sit upright with your feet flat and the screen at eye level.</li><li>Keep your wrists level and floating, not resting on the desk edge.</li><li>Curve your fingers and tap lightly. Press Shift with the pinky on the opposite hand.</li><li>Look at the screen, not the keys. Accuracy first, speed later.</li></ul></div>
+<div class='panel'><h2>Key Drop</h2>
+<p class='lab'>Letters fall. Type each one before it hits the bottom. You have 3 lives, and the game speeds up every 10 points.</p>
+<div class='chips' id='lessons'></div>
+<div style='display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px'><button class='go' id='gBtn'>Start</button><span class='lab' id='gStat'></span><label class='lab'><input type='checkbox' id='gHint' checked> Show hint on keyboard</label></div>
+<div id='arena'></div><p class='lab' id='gMsg' aria-live='polite'></p></div>
+</div>
+<div class="tools">
+  <button class="go" id="quizBtn">Test me</button>
+  <span class="lab" id="score"></span>
+</div>
+<p class="note">On a real keyboard, Windows takes most Win shortcuts before the browser sees them, so tap the on-screen Win key to explore those.</p>
+</main>
+<div class='dl' id='dl' hidden role='dialog' aria-modal='true' aria-labelledby='dlT'><div class='dlbox'><h2 id='dlT'>Download for offline use?</h2><p>Save the Key Combos Lab as one .html file. You can open it on any laptop or desktop, even with no internet.</p><p class='bad' id='dlMsg'></p><div class='r2'><button class='go' id='dlYes'>Yes, download</button><button class='ghost' id='dlNo'>Not now</button></div></div></div>
+<script>
+var D={
+win:[
+"|Win|Open the Start menu","W|D|Show or hide the desktop","W|E|Open File Explorer","W|L|Lock your PC","W|R|Open the Run box","W|I|Open Settings","W|A|Open quick settings","W|S|Open Search","W|V|Show clipboard history","W|Tab|Open Task View","W|M|Minimize all windows","W|P|Choose a screen projection mode","W|X|Open the power-user menu","W|K|Cast to a wireless display","W|B|Focus on the system tray","W|H|Start voice typing","W|U|Open accessibility settings","W|PrtSc|Save a full screenshot to Pictures","WS|S|Snip any part of the screen",
+"W|.|Open the emoji panel","W|,|Peek at the desktop","W|=|Zoom in with Magnifier","W|-|Zoom out with Magnifier","W|Up|Maximize the window","W|Down|Restore or minimize the window","W|Left|Snap the window to the left half","W|Right|Snap the window to the right half","WS|Left|Move the window to the left monitor","WS|Right|Move the window to the right monitor","W|Home|Minimize everything except the active window",
+"WC|D|Create a new virtual desktop","WC|Left|Switch to the desktop on the left","WC|Right|Switch to the desktop on the right","WC|F4|Close the current virtual desktop",
+"A|Tab|Switch between open apps","A|F4|Close the active app","A|Esc|Cycle through open windows","A|Enter|Show properties of the selected item","A|Space|Open the window menu","A|Left|Go back in File Explorer","A|Right|Go forward in File Explorer",
+"C|Esc|Open the Start menu","CS|Esc|Open Task Manager","CA|Del|Open the security screen (lock, sign out, Task Manager)",
+"C|C|Copy","C|V|Paste","C|X|Cut","C|Z|Undo","C|Y|Redo","C|A|Select all","C|F|Find","C|P|Print","C|W|Close a tab or document","CS|N|Create a new folder in File Explorer","S|Del|Delete permanently, skipping the Recycle Bin","S|F10|Open the right-click menu",
+"|F1|Open Help","|F2|Rename the selected file","|F3|Search in File Explorer","|F5|Refresh the window"],
+word:[
+"C|A|Select all text","C|B|Bold","C|I|Italic","C|U|Underline","C|C|Copy","C|X|Cut","C|V|Paste","C|Z|Undo","C|Y|Redo the last action","C|S|Save","C|N|New document","C|O|Open a document","C|P|Print","C|W|Close the document","C|F|Find","C|H|Find and replace","C|G|Go to a page or heading","C|K|Insert a hyperlink",
+"C|E|Center the paragraph","C|L|Align left","C|R|Align right","C|J|Justify the paragraph","C|M|Indent the paragraph","C|T|Create a hanging indent","C|D|Open the Font dialog","C|Q|Remove paragraph formatting","C|Space|Clear character formatting","C|Enter|Insert a page break",
+"CS|.|Increase font size","CS|,|Decrease font size","C|]|Grow font by 1 point","C|[|Shrink font by 1 point","CS|C|Copy formatting","CS|V|Paste formatting","CS|L|Start a bulleted list","CA|1|Apply Heading 1","CA|2|Apply Heading 2","CA|3|Apply Heading 3",
+"C|1|Single line spacing","C|2|Double line spacing","C|5|1.5 line spacing","C|=|Subscript","CS|=|Superscript","CS|A|Type in capital letters",
+"C|Home|Jump to the start of the document","C|End|Jump to the end of the document","C|Backspace|Delete the word before the cursor","C|Del|Delete the word after the cursor","S|Enter|Insert a line break","AS|D|Insert the current date","AS|T|Insert the current time",
+"S|F3|Cycle text case","|F1|Open Help","|F4|Repeat the last action","|F5|Open Go To","|F7|Check spelling and grammar","|F12|Save As"],
+excel:[
+"C|A|Select the data region or whole sheet","C|B|Bold","C|I|Italic","C|U|Underline","C|C|Copy","C|X|Cut","C|V|Paste","C|Z|Undo","C|Y|Redo","C|S|Save","C|N|New workbook","C|O|Open a workbook","C|P|Print","C|W|Close the workbook","C|F|Find","C|H|Find and replace","C|G|Go to a cell or range",
+"C|1|Format cells","C|D|Fill down","C|R|Fill right","C|;|Insert today’s date","CS|;|Insert the current time","C|Space|Select the entire column","S|Space|Select the entire row","C|Home|Go to cell A1","C|End|Go to the last used cell","CS|L|Turn filters on or off","C|T|Create a table",
+"C|9|Hide the selected rows","C|0|Hide the selected columns","C|-|Delete cells, rows or columns","CS|=|Insert cells, rows or columns","A|=|AutoSum the selected cells","C|Enter|Fill selected cells with what you typed","A|Enter|Start a new line inside a cell",
+"C|PgUp|Go to the previous sheet","C|PgDn|Go to the next sheet","S|F11|Insert a new worksheet","C|`|Show or hide formulas","CS|4|Currency format","CS|5|Percent format","CS|`|General number format",
+"|F2|Edit the active cell","|F4|Lock a cell reference with $","|F5|Open Go To","|F9|Recalculate formulas","|F11|Chart on a new sheet","A|F1|Chart on the current sheet","S|F3|Insert a function"]
+};
+for(var i=1;i<=9;i++)D.win.push("W|"+i+"|Open or switch to taskbar app "+i);
+["Up","Down","Left","Right"].forEach(function(a){D.excel.push("C|"+a+"|Jump to the edge of the data "+a.toLowerCase());D.excel.push("CS|"+a+"|Select to the edge of the data "+a.toLowerCase())});
+var NAMES={W:"Win",C:"Ctrl",A:"Alt",S:"Shift"},ORDER="WCAS",MODKEYS={Win:"W",Ctrl:"C",Alt:"A",Shift:"S"};
+var TITLES={win:"Windows",word:"Word",excel:"Excel",type:"Typing"};
+var M={};
+for(var c in D){M[c]={};D[c].forEach(function(s){var p=s.split("|");(M[c][p[0]]=M[c][p[0]]||[]).push([p[1],p[2]])})}
+M.type={};
+var ctx="win",sticky={},phys={},sel=null,q=null,score=0,asked=0;
+function mods(){return ORDER.split("").filter(function(m){return sticky[m]||phys[m]}).join("")}
+function find(m,k){return (M[ctx][m]||[]).filter(function(x){return x[0]===k})[0]}
+function label(m,k){var a=m.split("").map(function(x){return NAMES[x]});if(k)a.push(k);return a.join(" + ")}
+var r=function(s,w){return s.split(" ").map(function(k){return[k,w||1]})};
+var ROWS=[
+ r("Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12"),
+ r("` 1 2 3 4 5 6 7 8 9 0 - =").concat([["Backspace",2,"Back"]]),
+ [["Tab",1.5]].concat(r("Q W E R T Y U I O P [ ]"),[["\\",1.5]]),
+ [["Caps",1.75]].concat(r("A S D F G H J K L ; '"),[["Enter",2.25]]),
+ [["Shift",2.25]].concat(r("Z X C V B N M , . /"),[["Shift",2.75]]),
+ [["Ctrl",1.4],["Win",1.3,"⊞ Win"],["Alt",1.3],["Space",6,"Space"],["Alt",1.3],["Ctrl",1.4]],
+ r("PrtSc Del Home End PgUp PgDn").concat([["Left",1,"←"],["Up",1,"↑"],["Down",1,"↓"],["Right",1,"→"]])
+];
+var kEls=[],kb=document.getElementById("kb");
+ROWS.forEach(function(row,ri){
+ var d=document.createElement("div");d.className="row";
+ row.forEach(function(k){
+  var b=document.createElement("button");b.className="k"+(ri===0?" sm":"");b.dataset.k=k[0];b.textContent=k[2]||k[0];b.style.flex=k[1]+" 1 0";
+  if(MODKEYS[k[0]]){b.classList.add("mk","m-"+k[0])}
+  b.addEventListener("click",function(){press(k[0])});
+  d.appendChild(b);kEls.push(b)});
+ kb.appendChild(d)});
+var modsEl=document.getElementById("mods");
+Object.keys(MODKEYS).forEach(function(n){
+ var b=document.createElement("button");b.className="mod m-"+n;b.textContent=n;b.dataset.m=MODKEYS[n];b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",function(){toggle(MODKEYS[n])});modsEl.appendChild(b)});
+var tabsEl=document.getElementById("tabs");
+Object.keys(TITLES).forEach(function(t){
+ var b=document.createElement("button");b.className="tab";b.textContent=TITLES[t];b.dataset.t=t;
+ b.addEventListener("click",function(){ctx=t;sel=null;if(t==="type"){q=null;msg=""}else if(q)next();draw()});tabsEl.appendChild(b)});
+function toggle(m){sticky[m]=!sticky[m];sel=null;draw()}
+function press(k){
+ if(ctx==="type"){typePress(k);return}
+ if(MODKEYS[k]){toggle(MODKEYS[k]);return}
+ if(q){check(k);return}
+ sel=k;draw()}
+function next(){
+ var list=D[ctx].map(function(s){return s.split("|")}).filter(function(p){return !MODKEYS[p[1]]});
+ var p=list[Math.floor(Math.random()*list.length)];q={m:p[0],k:p[1],d:p[2],tries:0,show:false};asked++;sticky={};sel=null;msg=""}
+var msg="";
+function check(k){
+ if(q.show||msg==="ok")return;var m=mods();
+ if(m===q.m&&k===q.k){score++;msg="ok";draw();setTimeout(function(){next();draw()},900)}
+ else{q.tries++;msg="bad:"+label(m,k);draw()}}
+document.getElementById("quizBtn").addEventListener("click",function(){
+ if(q){q=null;msg=""}else{score=0;asked=0;next()}draw()});
+function codeKey(e){
+ var c=e.code,m={Minus:"-",Equal:"=",Semicolon:";",Comma:",",Period:".",Backquote:"`",BracketLeft:"[",BracketRight:"]",Slash:"/",Quote:"'",Backslash:"\\",Delete:"Del",PageUp:"PgUp",PageDown:"PgDn",PrintScreen:"PrtSc",Escape:"Esc",ArrowUp:"Up",ArrowDown:"Down",ArrowLeft:"Left",ArrowRight:"Right"};
+ if(m[c])return m[c];if(/^Key[A-Z]$/.test(c))return c[3];if(/^Digit\d$/.test(c))return c[5];return c}
+function modOf(e){return e.code.indexOf("Control")===0?"C":e.code.indexOf("Alt")===0?"A":e.code.indexOf("Shift")===0?"S":e.code.indexOf("Meta")===0?"W":null}
+window.addEventListener("keydown",function(e){
+ var m=modOf(e);
+ if(m){phys[m]=true;draw();return}
+ var k=codeKey(e);
+ if(ctx==="type"?G.on:(find(mods(),k)||q))e.preventDefault();
+ press(k)});
+window.addEventListener("keyup",function(e){var m=modOf(e);if(m){phys[m]=false;draw()}});
+var dl=document.getElementById('dl'),dlMsg=document.getElementById('dlMsg');
+function dlShow(on){dl.hidden=!on;if(on)document.getElementById('dlYes').focus()}
+function doDownload(){
+ fetch(location.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/html'}));a.download='key-combos-lab.html';document.body.appendChild(a);a.click();a.remove();dlMsg.textContent='';dlShow(false)})
+ .catch(function(){dlMsg.textContent='Automatic download did not work here. Press Ctrl + S to save this page instead.'})}
+document.getElementById('dlYes').addEventListener('click',doDownload);
+document.getElementById('dlNo').addEventListener('click',function(){dlShow(false)});
+document.getElementById('dlBtn').addEventListener('click',function(){dlShow(true)});
+if(location.protocol==='file:'){document.getElementById('dlBtn').style.display='none'}else{dlShow(true)}
+window.addEventListener("blur",function(){phys={};draw()});
+var FN=['Left pinky','Left ring finger','Left middle finger','Left index finger','Thumbs','Right index finger','Right middle finger','Right ring finger','Right pinky'],FING={};
+['` 1 Q A Z Tab Caps Shift','2 W S X','3 E D C','4 5 R T F G V B','Space','6 7 Y U H J N M','8 I K ,','9 O L .','0 - = P ; / [ ] Enter Backspace'].forEach(function(s,i){s.split(' ').forEach(function(k){FING[k]=i})});
+FING[String.fromCharCode(39)]=8;FING[String.fromCharCode(92)]=8;
+var LS={home:['Home row','ASDFJKL;'],top:['Top row','QWERTYUIOP'],bot:['Bottom row','ZXCVBNM,./'],num:['Number row','1234567890'],all:['All keys','ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890;,./']};
+var G={on:false,set:LS.home[1],items:[],score:0,hit:0,wrong:0,lives:3,last:0,t:0,lesson:'home'};
+var arena=document.getElementById('arena'),gMsg=document.getElementById('gMsg'),lsEl=document.getElementById('lessons');
+document.getElementById('legend').innerHTML=FN.map(function(n,i){return '<span class="chip"><i style="width:14px;height:14px;border-radius:4px;background:var(--f'+i+')"></i>'+n+'</span>'}).join('');
+Object.keys(LS).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=LS[k][0];b.dataset.l=k;b.addEventListener('click',function(){G.lesson=k;G.set=LS[k][1];if(G.on)endGame();renderType()});lsEl.appendChild(b)});
+document.getElementById('gBtn').addEventListener('click',function(){G.on?endGame():startGame()});
+document.getElementById('gHint').addEventListener('change',renderTarget);
+function startGame(){arena.innerHTML='';G.items=[];G.score=G.hit=G.wrong=0;G.lives=3;G.t=0;G.last=0;G.on=true;gMsg.textContent='Type each letter before it reaches the bottom.';requestAnimationFrame(loop);renderType()}
+function endGame(){G.on=false;arena.innerHTML='';var n=G.hit+G.wrong;gMsg.textContent='Score '+G.score+', accuracy '+(n?Math.round(G.hit/n*100):0)+'%. Press Start to play again.';renderType()}
+function lowest(){var b=null;G.items.forEach(function(i){if(!b||i.y>b.y)b=i});return b}
+function loop(ts){
+ if(!G.on)return;
+ var dt=G.last?Math.min((ts-G.last)/1000,.1):0;G.last=ts;
+ var lvl=Math.floor(G.score/10),H=arena.clientHeight,Wd=arena.clientWidth;G.t+=dt;
+ if(G.t>Math.max(.6,1.4-lvl*.08)){G.t=0;var ch=G.set.charAt(Math.floor(Math.random()*G.set.length)),e=document.createElement('div');e.className='fall';e.textContent=ch;e.style.setProperty('--fc','var(--f'+FING[ch]+')');e.style.left=(24+Math.random()*(Wd-48))+'px';arena.appendChild(e);G.items.push({ch:ch,y:0,e:e})}
+ for(var j=G.items.length-1;j>=0;j--){var it=G.items[j];it.y+=(45+lvl*9)*dt;it.e.style.top=it.y+'px';if(it.y>H-44){it.e.remove();G.items.splice(j,1);G.lives--;if(G.lives<=0){endGame();return}}}
+ document.getElementById('gStat').textContent='Score '+G.score+'   Lives '+G.lives+'   Level '+(lvl+1);
+ renderTarget();requestAnimationFrame(loop)}
+function typePress(k){
+ if(!G.on||k.length!==1)return;
+ var h=G.items.filter(function(i){return i.ch===k}).sort(function(a,b){return b.y-a.y})[0];
+ if(h){h.e.remove();G.items.splice(G.items.indexOf(h),1);G.score++;G.hit++;gMsg.textContent=k+': '+FN[FING[k]]+'.'}
+ else{G.wrong++;gMsg.textContent='Not '+k+'. Find the letter that is falling.'}
+ renderTarget()}
+function renderTarget(){var t=lowest(),on=document.getElementById('gHint').checked&&G.on&&t;kEls.forEach(function(b){b.classList.toggle('tgt',!!on&&b.dataset.k===t.ch)})}
+function renderType(){
+ if(ctx!=='type')return;
+ Array.prototype.forEach.call(tabsEl.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.t===ctx))});
+ Array.prototype.forEach.call(lsEl.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.l===G.lesson))});
+ document.getElementById('gBtn').textContent=G.on?'Stop':'Start';
+ kEls.forEach(function(b){var k=b.dataset.k,i=FING[k];b.classList.remove('hit','sel','on');b.classList.toggle('fc',i!==undefined);b.classList.toggle('bump',k==='F'||k==='J');if(i!==undefined)b.style.setProperty('--fc','var(--f'+i+')')});
+ renderTarget()}
+function draw(){
+ document.body.classList.toggle('tm',ctx==='type');
+ if(ctx==='type'){renderType();return}
+ if(G.on)endGame();
+ kEls.forEach(function(b){b.classList.remove('fc','bump','tgt')});
+ var m=(q&&q.show)?q.m:mods();
+ Array.prototype.forEach.call(tabsEl.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.t===ctx))});
+ Array.prototype.forEach.call(modsEl.children,function(b){var on=m.indexOf(b.dataset.m)>=0;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
+ kEls.forEach(function(b){
+  var k=b.dataset.k,mk=MODKEYS[k];
+  b.classList.toggle("on",!!(mk&&m.indexOf(mk)>=0));
+  b.classList.toggle("hit",q?(!!q.show&&k===q.k):(!mk&&!!find(m,k)||k==="Win"&&!m&&ctx==="win"));
+  b.classList.toggle("sel",!q&&sel===k)});
+ var hit=sel&&find(m,sel);
+ document.getElementById("combo").textContent=q?(q.show?label(q.m,q.k):(m?label(m,"?"):"Choose your keys")):(hit?label(m,sel):(m?label(m,"…"):"No key held"));
+ var p=document.getElementById("panel"),h="";
+ if(q){
+  h="<h2>Question "+asked+"</h2><p class=\"big\">"+q.d+"?</p><p class=\"lab\">Tap the modifier keys, then tap the last key.</p>";
+  if(msg==="ok")h+="<p class=\"ok\">Correct: "+label(q.m,q.k)+"</p>";
+  else if(msg)h+="<p class=\"bad\">Not quite ("+msg.slice(4)+"). "+(q.tries>=2?"Want to see the solution?":"One more try.")+"</p>";
+  if(q.show)h+="<p class='ok'>Solution: "+label(q.m,q.k)+"</p><p class='lab'>Now press Retry and enter it yourself.</p><button class='go' id='retry'>Retry</button>";else if(q.tries>=2)h+="<p><button class='ghost' id='showSol'>Show solution</button></p>";
+ }else if(hit){
+  h="<h2>"+TITLES[ctx]+"</h2><p class=\"big\">"+hit[1]+"</p>"
+ }else{
+  var list=M[ctx][m]||[];
+  h="<h2>"+TITLES[ctx]+": "+(m?label(m,""):"keys on their own")+(m?"…":"")+"</h2>";
+  if(!list.length)h+="<p class=\"lab\">Nothing here yet. Try a different combination.</p>";
+  h+="<div class=\"chips\">"+list.map(function(x){return "<button class=\"chip\" data-k=\""+x[0].replace(/"/g,"&quot;")+"\"><b>"+x[0]+"</b>"+x[1]+"</button>"}).join("")+"</div>"}
+ p.innerHTML=h;
+ Array.prototype.forEach.call(p.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){sel=c.dataset.k;draw()})});
+ var rb=document.getElementById('retry');if(rb)rb.onclick=function(){q.show=false;q.tries=0;msg='';sticky={};draw()};
+ var sb=document.getElementById('showSol');if(sb)sb.onclick=function(){q.show=true;msg='';draw()};
+ document.getElementById("quizBtn").textContent=q?"Stop test":"Test me";
+ document.getElementById("score").textContent=q?"Correct: "+score+"   Question "+asked:""}
+draw();
+</script>
+</body>
+</html>
